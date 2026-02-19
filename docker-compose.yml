@@ -1,0 +1,16 @@
+version: "3.8"
+services:
+  nutrical landing:
+    build: .
+    ports:
+      - "8080:80"
+    depends_on:
+      - lead
+  lead:
+    image: node:18
+    working_dir: /app
+    command: node services/api/lead.js
+    ports:
+      - "3001:3001"
+    volumes:
+      - ./services/api:/app
